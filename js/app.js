@@ -60,7 +60,7 @@
     coppia4:     { label: 'Galleria · foto 4',     src: 'assets/foto/coppia/galleria-4.jpg', focus: '50% 40%' },
     coppia5:     { label: 'Galleria · foto 5',     src: 'assets/foto/coppia/galleria-5.jpg', focus: '50% 40%' },
     coppia6:     { label: 'Galleria · foto 6',     src: 'assets/foto/coppia/galleria-6.jpg', focus: '50% 40%' },
-    pasticceria: { label: 'Pasticceria Reale',     src: 'assets/luoghi/pasticceria.svg',     focus: '50% 50%' },
+    pasticceria: { label: 'Pasticceria Reale',     src: 'assets/luoghi/pasticceria.jpg',     focus: '50% 45%' },
     cattedrale:  { label: 'Cattedrale',            src: 'assets/luoghi/cattedrale.jpg',      focus: '30% 50%' },
     masseria:    { label: 'Masseria',              src: 'assets/luoghi/masseria.jpg',        focus: '50% 60%' }
   };
