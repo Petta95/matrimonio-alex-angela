@@ -252,6 +252,10 @@ p { margin: 0 0 1em; }
   .gallery-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin: 0 calc(-1 * clamp(20px, 5vw, 40px)); padding-left: clamp(20px, 5vw, 40px); padding-right: clamp(20px, 5vw, 40px); scrollbar-width: none; }
   .gallery-grid::-webkit-scrollbar { display: none; }
   .g-item { scroll-snap-align: center; }
+  /* spazio sopra e sotto: le polaroid ruotate non vengono tagliate dallo scorrimento */
+  .gallery-grid { padding-top: 26px; padding-bottom: 34px; margin-top: -26px; }
+  :is([data-theme="girasole"], [data-theme="rosa"]) .g2,
+  :is([data-theme="girasole"], [data-theme="rosa"]) .g5 { transform: translateY(-8px) rotate(1.5deg); }
 }
 
 /* ---------- Dove dormire: consigli ---------- */
