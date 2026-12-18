@@ -7,8 +7,12 @@
 
 .ed-dock, .ed-panel, .ed-toast, .ed-guest-exit {
   --e-bg: #ffffff; --e-ink: #1f1a14; --e-soft: #6f665c; --e-line: #ece6dc; --e-acc: #F2B705; --e-acc-ink: #1d1608;
+  --e-glow: rgba(242,183,5,.18);
   font-family: 'Jost', system-ui, sans-serif; color: var(--e-ink); letter-spacing: normal; text-transform: none;
 }
+/* mockup Rosa Moldava: pannello in rosso, niente giallo */
+[data-theme="rosa"] :is(.ed-dock, .ed-panel, .ed-toast, .ed-guest-exit) { --e-acc: #A3192E; --e-acc-ink: #fff; --e-glow: rgba(163,25,46,.16); }
+[data-theme="rosa"] .ed-seg button.on b { color: #fff; }
 
 /* ---------- Dock in basso ---------- */
 .ed-dock {
@@ -77,7 +81,7 @@ body { transition: padding-right .4s cubic-bezier(.2,.8,.2,1), background-color 
 .ed-themes { display: grid; gap: 10px; }
 .ed-theme { display: flex; align-items: center; gap: 14px; text-align: left; border: 1.5px solid var(--e-line); background: #fff; padding: 10px; border-radius: 14px; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
 .ed-theme:hover { border-color: #d8cdb8; }
-.ed-theme.on { border-color: var(--e-acc); box-shadow: 0 0 0 3px rgba(242,183,5,.18); }
+.ed-theme.on { border-color: var(--e-acc); box-shadow: 0 0 0 3px var(--e-glow); }
 .ed-theme-txt b { display: block; font-weight: 500; }
 .ed-theme-txt small { color: var(--e-soft); font-size: .8rem; }
 .ed-theme-prev { width: 86px; height: 64px; border-radius: 9px; background: var(--bg); position: relative; overflow: hidden; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
@@ -91,6 +95,9 @@ body { transition: padding-right .4s cubic-bezier(.2,.8,.2,1), background-color 
 .ed-prev-argento { background: #111 !important; }
 .ed-prev-argento i:nth-child(1) { inset: 6px; border: 1px solid #aaa; }
 .ed-prev-argento i:nth-child(2) { left: 22px; right: 22px; top: 24px; height: 6px; background: linear-gradient(90deg, #888, #eee, #999); }
+.ed-prev-rosa i:nth-child(1) { inset: 0 0 26px 0; background: linear-gradient(160deg, #c79a86, #5e2a2a); }
+.ed-prev-rosa i:nth-child(2) { width: 18px; height: 18px; left: 34px; top: 29px; border-radius: 50%; background: var(--bg) radial-gradient(circle, var(--a) 0 4px, transparent 4.5px); box-shadow: 0 0 0 2px var(--a); }
+.ed-prev-rosa i:nth-child(3) { left: 8px; right: 8px; bottom: 8px; height: 5px; background: repeating-linear-gradient(45deg, var(--a) 0 2px, transparent 2px 4px), repeating-linear-gradient(-45deg, var(--a) 0 2px, transparent 2px 4px); opacity: .8; }
 .ed-prev-argento i:nth-child(3) { left: 39px; top: 36px; width: 8px; height: 8px; border-radius: 50%; background: var(--a); }
 
 /* Palette */
@@ -114,7 +121,7 @@ body { transition: padding-right .4s cubic-bezier(.2,.8,.2,1), background-color 
 /* Font */
 .ed-fonts { display: grid; gap: 8px; }
 .ed-font { border: 1.5px solid var(--e-line); background: #fff; border-radius: 12px; padding: 12px 14px; text-align: left; cursor: pointer; display: grid; gap: 2px; }
-.ed-font.on { border-color: var(--e-acc); box-shadow: 0 0 0 3px rgba(242,183,5,.18); }
+.ed-font.on { border-color: var(--e-acc); box-shadow: 0 0 0 3px var(--e-glow); }
 .ed-font .sample { font-size: 1.7rem; line-height: 1.2; }
 .ed-font .sample-b { font-size: .8rem; color: var(--e-soft); }
 
@@ -155,7 +162,7 @@ body { transition: padding-right .4s cubic-bezier(.2,.8,.2,1), background-color 
 .ed-form input, .ed-form textarea, .ed-form select, .ed-sub input {
   font: inherit; font-size: .92rem; color: var(--e-ink); padding: 9px 11px; border-radius: 10px; border: 1px solid var(--e-line); background: #fff; width: 100%;
 }
-.ed-form input:focus, .ed-form textarea:focus, .ed-form select:focus, .ed-sub input:focus { outline: 2px solid rgba(242,183,5,.5); border-color: var(--e-acc); }
+.ed-form input:focus, .ed-form textarea:focus, .ed-form select:focus, .ed-sub input:focus { outline: 2px solid var(--e-acc); border-color: var(--e-acc); }
 .ed-form .ed-btn { justify-self: start; }
 .ed-two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
 .ed-acc { border: 1px solid var(--e-line); border-radius: 14px; padding: 0 14px; margin-bottom: 10px; }

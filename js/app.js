@@ -8,6 +8,7 @@
   const I18N = window.I18N;
   const STORE_KEY = 'aa-wedding-config-v1';
   const LANG_KEY = 'aa-wedding-lang';
+  const CONFIG_VERSION = 2;
 
   /* ---------------- Mockup: palette e font predefiniti ---------------- */
   const FONT_PAIRS = {
@@ -31,6 +32,11 @@
       label: 'Argento', desc: 'Minimal e moderno · bianco, nero e argento',
       colors: { accent: '#F5C21B', accent2: '#D8C39A', bg: '#FFFFFF', ink: '#111113', metal: '#B4B4BC' },
       fonts: 'moderno'
+    },
+    rosa: {
+      label: 'Rosa Moldava', desc: 'Ricamo moldavo · rosso, panna e oro',
+      colors: { accent: '#A3192E', accent2: '#C9A46A', bg: '#FBF6EE', ink: '#2A2118', metal: '#B9B4AE' },
+      fonts: 'romantico'
     }
   };
 
@@ -40,17 +46,25 @@
     { name: 'Argento & nero', colors: { accent: '#F5C21B', accent2: '#D8C39A', bg: '#FFFFFF', ink: '#111113', metal: '#B4B4BC' } },
     { name: 'Uliveto', colors: { accent: '#E8B931', accent2: '#A9B27C', bg: '#FAF8F0', ink: '#2F3424', metal: '#B9BBB2' } },
     { name: 'Pietra di Murgia', colors: { accent: '#E3A72F', accent2: '#CDB89A', bg: '#F3EFE8', ink: '#3A3128', metal: '#BDB7AE' } },
+    { name: 'Rosa moldava', colors: { accent: '#A3192E', accent2: '#C9A46A', bg: '#FBF6EE', ink: '#2A2118', metal: '#B9B4AE' } },
+    { name: 'Rosa antico', colors: { accent: '#B0485A', accent2: '#D4B48C', bg: '#FFFFFF', ink: '#2A2118', metal: '#C4BDB6' } },
     { name: 'Tramonto', colors: { accent: '#F0A830', accent2: '#E2B48E', bg: '#FFF7EE', ink: '#3B2418', metal: '#C3B9B3' } }
   ];
 
   const PHOTO_SLOTS = {
-    hero:       { label: 'Copertina',        src: 'assets/alex_angela_3.jpeg', focus: '50% 18%' },
-    coppia1:    { label: 'Galleria · foto 1', src: 'assets/alex_angela_1.jpeg', focus: '50% 40%' },
-    coppia2:    { label: 'Galleria · foto 2', src: 'assets/alex_angela_2.jpeg', focus: '50% 40%' },
-    coppia3:    { label: 'Galleria · foto 3', src: 'assets/alex_angela_3.jpeg', focus: '50% 30%' },
-    cattedrale: { label: 'Cattedrale',       src: 'assets/luoghi/cattedrale.jpg', focus: '30% 50%' },
-    masseria:   { label: 'Masseria',         src: 'assets/luoghi/masseria.jpg',   focus: '50% 60%' }
+    hero:        { label: 'Copertina',             src: 'assets/foto/coppia/copertina.jpg',  focus: '50% 45%' },
+    video:       { label: 'Copertina del video',   src: 'assets/foto/coppia/video.jpg',      focus: '50% 50%' },
+    coppia1:     { label: 'Galleria · foto 1',     src: 'assets/foto/coppia/galleria-1.jpg', focus: '50% 40%' },
+    coppia2:     { label: 'Galleria · foto 2',     src: 'assets/foto/coppia/galleria-2.jpg', focus: '50% 40%' },
+    coppia3:     { label: 'Galleria · foto 3',     src: 'assets/foto/coppia/galleria-3.jpg', focus: '50% 40%' },
+    coppia4:     { label: 'Galleria · foto 4',     src: 'assets/foto/coppia/galleria-4.jpg', focus: '50% 40%' },
+    coppia5:     { label: 'Galleria · foto 5',     src: 'assets/foto/coppia/galleria-5.jpg', focus: '50% 40%' },
+    coppia6:     { label: 'Galleria · foto 6',     src: 'assets/foto/coppia/galleria-6.jpg', focus: '50% 40%' },
+    pasticceria: { label: 'Pasticceria Reale',     src: 'assets/luoghi/pasticceria.svg',     focus: '50% 50%' },
+    cattedrale:  { label: 'Cattedrale',            src: 'assets/luoghi/cattedrale.jpg',      focus: '30% 50%' },
+    masseria:    { label: 'Masseria',              src: 'assets/luoghi/masseria.jpg',        focus: '50% 60%' }
   };
+
 
   const SECTIONS = {
     countdown: { label: 'Conto alla rovescia', def: true },
@@ -58,12 +72,13 @@
     tavola:    { label: 'Tavola bianca (ore 12)', def: true },
     bus:       { label: 'Box pulmino', def: true },
     gallery:   { label: 'Galleria foto coppia', def: true },
+    rsvp:      { label: 'Conferma la partecipazione', def: true },
     hotels:    { label: 'Dove dormire', def: true },
     puglia:    { label: 'Puglia & chicche di Altamura', def: true },
     info:      { label: 'Consigli utili', def: true },
-    rsvp:      { label: 'Conferma presenza (RSVP)', def: false },
-    gift:      { label: 'Lista nozze / IBAN', def: false }
+    gift:      { label: 'Un pensiero per noi (IBAN)', def: true }
   };
+
 
   const LANGS = {
     it: { label: 'Italiano', code: 'IT' },
@@ -71,12 +86,18 @@
     ro: { label: 'Română', code: 'RO' }
   };
 
+  /* ---------------- Utilità ---------------- */
+  let lang = 'it';
+  function L(obj, l) { return obj == null ? '' : typeof obj === 'string' ? obj : (obj[l || lang] ?? obj.it ?? ''); }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’`]/g, ' ').replace(/\s+/g, ' ').trim(); }
+
   /* ---------------- Stato ---------------- */
   function defaultConfig() {
     const sections = {};
     Object.keys(SECTIONS).forEach(k => (sections[k] = SECTIONS[k].def));
     return {
-      theme: 'girasole',
+      v: CONFIG_VERSION,
+      theme: 'rosa',
       colors: {},      // override per tema: { girasole: {...}, ... }
       fonts: {},       // override per tema: { girasole: 'romantico' }
       photos: {},      // slot -> dataURL
@@ -93,9 +114,26 @@
     const base = defaultConfig();
     try {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-      if (saved && typeof saved === 'object') return deepMerge(base, saved);
+      if (saved && typeof saved === 'object') return migrate(deepMerge(base, saved), saved.v || 1);
     } catch (e) { /* ignore */ }
     return base;
+  }
+  // Aggiorna le scelte già salvate dagli sposi senza perdere nulla:
+  // v1 -> v2: passa alla Rosa Moldava (il Girasole resta com'era, basta premere 1),
+  // accende Conferma e IBAN, usa la scadenza tradotta se è quella di default.
+  function migrate(c, from) {
+    if (from < 2) {
+      c.theme = 'rosa';
+      c.sections.rsvp = true;
+      c.sections.gift = true;
+      if (c.rsvp) {
+        if (typeof c.rsvp.deadline === 'string' && norm(c.rsvp.deadline) === norm(L(W.rsvp.deadline, 'it'))) delete c.rsvp.deadline;
+        delete c.rsvp.contacts;
+      }
+      c.v = 2;
+      setTimeout(save, 0);
+    }
+    return c;
   }
   function deepMerge(a, b) {
     const out = Array.isArray(a) ? a.slice() : Object.assign({}, a);
@@ -130,9 +168,8 @@
     const n = (navigator.language || 'it').slice(0, 2).toLowerCase();
     return I18N[n] ? n : (n === 'it' ? 'it' : 'en');
   }
-  let lang = detectLang();
+  lang = detectLang();
   const t = key => (I18N[lang] && I18N[lang][key]) ?? I18N.it[key] ?? key;
-  const L = obj => (obj == null ? '' : typeof obj === 'string' ? obj : (obj[lang] ?? obj.it ?? ''));
 
   let flagSeq = 0;
   function flagSVG(code) {
@@ -178,19 +215,18 @@
     document.querySelectorAll('#langMenu [data-lang]').forEach(b => b.setAttribute('aria-selected', b.dataset.lang === lang));
     document.querySelectorAll('[data-name="a"]').forEach(el => (el.textContent = W.couple.a));
     document.querySelectorAll('[data-name="b"]').forEach(el => (el.textContent = W.couple.b));
-    ['cattedrale', 'masseria'].forEach(p => {
+    Object.keys(W.places).forEach(p => {
       const pl = W.places[p];
       document.querySelectorAll(`[data-pname="${p}"]`).forEach(el => (el.textContent = L(pl.name)));
+      document.querySelectorAll(`[data-ptext="${p}"]`).forEach(el => (el.textContent = L(pl.text)));
       document.querySelectorAll(`[data-paddr="${p}"]`).forEach(el => (el.textContent = pl.address));
       document.querySelectorAll(`[data-pmaps="${p}"]`).forEach(el => (el.href = pl.maps));
     });
-    // RSVP & regalo
+    // Conferma partecipazione & regalo
     const r = Object.assign({}, W.rsvp, config.rsvp);
-    document.getElementById('rsvpDeadline').textContent = typeof r.deadline === 'string' ? r.deadline : L(r.deadline);
-    document.getElementById('rsvpActions').innerHTML = (r.contacts || []).map(c => {
-      const num = String(c.phone || '').replace(/[^\d]/g, '');
-      return `<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${num}">${esc(t('rsvp.write'))} ${esc(c.name)}</a>`;
-    }).join('');
+    document.getElementById('rsvpDeadline').textContent = L(r.deadline);
+    const rc = document.getElementById('rsvpClose');
+    if (rc) rc.setAttribute('aria-label', t('rsvp.close'));
     const g = Object.assign({}, W.gift, config.gift);
     document.getElementById('giftHolder').textContent = g.holder;
     document.getElementById('giftIban').textContent = g.iban;
@@ -201,8 +237,29 @@
   /* ---------------- Liste dinamiche ---------------- */
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const icon = (id, cls = 'ic') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+  // motivo decorativo: girasole/spiga negli altri mockup, rosa/bocciolo nella Rosa Moldava
+  const motif = (kind, cls = 'ic') => kind === 'flower'
+    ? `<svg class="${cls}"><use class="m-sun" href="#i-sunflower"/><use class="m-rose" href="#i-rose"/></svg>`
+    : `<svg class="${cls}"><use class="m-sun" href="#i-wheat"/><use class="m-rose" href="#i-rosebud"/></svg>`;
   const isHidden = id => config.hidden.includes(id);
-  const removeBtn = (kind, id) => `<button class="ed-remove" data-remove="${kind}" data-id="${esc(id)}" title="Nascondi / elimina" aria-label="Elimina">×</button>`;
+  const removeBtn = (kind, id, also) => `<button class="ed-remove" data-remove="${kind}" data-id="${esc(id)}"${also ? ` data-also="${esc(also)}"` : ''} title="Nascondi / elimina" aria-label="Elimina">×</button>`;
+
+  // Unisce elementi predefiniti e aggiunti dal pannello.
+  // Se un elemento aggiunto corrisponde a uno predefinito (es. "Monopoli"),
+  // i campi vuoti si completano con quelli predefiniti e il doppione sparisce.
+  function mergeList(defaults, extras, nameKey, fields) {
+    const used = new Set();
+    const extraOut = extras.map(x => {
+      const n = norm(L(x[nameKey]));
+      const d = defaults.find(d => !used.has(d.id) && (d.match || []).some(k => n.includes(norm(k))));
+      if (!d) return { ...x, custom: true };
+      used.add(d.id);
+      const out = { ...x, custom: true, matched: d.id, [nameKey]: d[nameKey] };
+      fields.forEach(f => { if (!L(out[f])) out[f] = d[f]; });
+      return out;
+    });
+    return defaults.filter(d => !isHidden(d.id) && !used.has(d.id)).map(d => ({ ...d, custom: false })).concat(extraOut);
+  }
 
   function renderTimeline() {
     const items = W.timeline.filter(it => !(it.id === 'tavola' && !config.sections.tavola));
@@ -223,9 +280,17 @@
   }
 
   function renderHotels() {
+    document.getElementById('stayTips').innerHTML = (W.stayTips || []).map(s => `
+      <article class="stay-tip">
+        <div class="stay-tip-icon">${icon(s.icon)}</div>
+        <h3>${esc(L(s.title))}</h3>
+        <p>${esc(L(s.text))}</p>
+      </article>`).join('');
     const list = W.hotels.filter(h => !isHidden(h.id)).map(h => ({ ...h, custom: false }))
       .concat(config.extra.hotels.map(h => ({ ...h, custom: true })));
-    document.getElementById('hotelGrid').innerHTML = list.map(h => `
+    const grid = document.getElementById('hotelGrid');
+    grid.hidden = !list.length;
+    grid.innerHTML = list.map(h => `
       <article class="hotel-card">
         ${removeBtn(h.custom ? 'x-hotel' : 'hide', h.id)}
         ${h.tag ? `<span class="hotel-tag">${esc(L(h.tag))}</span>` : ''}
@@ -236,12 +301,11 @@
   }
 
   function renderTrips() {
-    const list = W.trips.filter(x => !isHidden(x.id)).map(x => ({ ...x, custom: false }))
-      .concat(config.extra.trips.map(x => ({ ...x, custom: true })));
+    const list = mergeList(W.trips, config.extra.trips, 'title', ['text', 'img', 'dist']);
     document.getElementById('tripGrid').innerHTML = list.map(x => `
       <article class="trip-card">
-        ${removeBtn(x.custom ? 'x-trip' : 'hide', x.id)}
-        ${x.img ? `<img src="${esc(x.img)}" alt="${esc(L(x.title))}" loading="lazy">` : `<div class="trip-ph">${icon('wheat')}</div>`}
+        ${removeBtn(x.custom ? 'x-trip' : 'hide', x.id, x.matched)}
+        ${x.img ? `<img src="${esc(x.img)}" alt="${esc(L(x.title))}" loading="lazy">` : `<div class="trip-ph">${motif('sprig', 'ph')}</div>`}
         <div class="trip-body">
           ${x.dist ? `<span class="trip-dist">${esc(x.dist)}</span>` : ''}
           <h3>${esc(L(x.title))}</h3>
@@ -256,12 +320,11 @@
     const allLbl = { it: 'Tutto', en: 'All', ro: 'Toate' }[lang];
     document.getElementById('tipFilters').innerHTML = cats.map(c =>
       `<button class="tip-filter" data-cat="${c}" aria-pressed="${c === tipFilter}">${esc(c === 'all' ? allLbl : t('tips.cat.' + c))}</button>`).join('');
-    const list = W.tips.filter(x => !isHidden(x.id)).map(x => ({ ...x, custom: false }))
-      .concat(config.extra.tips.map(x => ({ ...x, custom: true })))
+    const list = mergeList(W.tips, config.extra.tips, 'name', ['text', 'url', 'cat'])
       .filter(x => tipFilter === 'all' || x.cat === tipFilter);
     document.getElementById('tipGrid').innerHTML = list.map(x => `
       <article class="tip-card">
-        ${removeBtn(x.custom ? 'x-tip' : 'hide', x.id)}
+        ${removeBtn(x.custom ? 'x-tip' : 'hide', x.id, x.matched)}
         <span class="tip-cat">${esc(t('tips.cat.' + x.cat))}</span>
         <h4>${esc(x.name)}</h4>
         <p>${esc(L(x.text))}</p>
@@ -305,7 +368,7 @@
       });
     });
     const v = document.getElementById('stdVideo');
-    if (v) v.poster = config.photos.coppia2 || PHOTO_SLOTS.coppia2.src;
+    if (v) v.poster = config.photos.video || PHOTO_SLOTS.video.src;
   }
 
   function applySections() {
@@ -427,9 +490,94 @@
     });
   }
 
+  /* ---------------- Conferma partecipazione (RSVP) ---------------- */
+  // Le risposte arrivano per email tramite FormSubmit (https://formsubmit.co).
+  // La prima volta FormSubmit manda una mail di attivazione all'indirizzo indicato.
+  function setupRsvp() {
+    const dlg = document.getElementById('rsvpDialog');
+    const form = document.getElementById('rsvpForm');
+    const done = document.getElementById('rsvpDone');
+    const err = document.getElementById('rsvpError');
+    const submit = document.getElementById('rsvpSubmit');
+    if (!dlg || !form) return;
+    const yes = document.getElementById('rfYes');
+    const time = document.getElementById('rfTime');
+    const show = (el, on) => { el.hidden = !on; el.disabled = !on; };
+    const val = n => (form.querySelector(`[name="${n}"]:checked`) || {}).value;
+    function sync() {
+      const y = val('attend') === 'yes';
+      show(yes, y);
+      show(time, y && val('bus') === 'yes');
+    }
+    function reset() {
+      form.reset(); sync();
+      form.hidden = false; done.hidden = true; err.hidden = true;
+      submit.disabled = false; submit.querySelector('span').textContent = t('rsvp.send');
+    }
+    function close() { if (dlg.open) dlg.close(); }
+    document.getElementById('rsvpOpen').addEventListener('click', () => {
+      if (!done.hidden) reset();
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+      setTimeout(() => form.querySelector('[name="name"]').focus(), 60);
+    });
+    document.getElementById('rsvpClose').addEventListener('click', close);
+    document.getElementById('rsvpDoneClose').addEventListener('click', close);
+    dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+    form.addEventListener('change', sync);
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      err.hidden = true;
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const fd = new FormData(form);
+      const attending = fd.get('attend') === 'yes';
+      const name = String(fd.get('name') || '').trim();
+      const it = I18N.it;
+      const data = {
+        _subject: `RSVP matrimonio: ${name} — ${attending ? 'SÌ' : 'NO'}`,
+        _template: 'table',
+        'Nome': name,
+        'Partecipa': attending ? it['rsvp.m.yes'] : it['rsvp.m.no']
+      };
+      if (attending) {
+        data['Persone'] = fd.get('people');
+        data['Pulmino per il rientro'] = fd.get('bus') === 'yes' ? 'Sì' : 'No';
+        if (fd.get('bus') === 'yes') data['Orario rientro'] = fd.get('time');
+      }
+      data['Note'] = String(fd.get('notes') || '').trim() || '—';
+      data['Lingua'] = LANGS[lang].label;
+
+      submit.disabled = true;
+      submit.querySelector('span').textContent = t('rsvp.sending');
+      try {
+        const email = (config.rsvp && config.rsvp.email) || W.rsvp.email;
+        const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status);
+        document.getElementById('rsvpDoneTitle').textContent = t(attending ? 'rsvp.yes.title' : 'rsvp.no.title');
+        document.getElementById('rsvpDoneText').textContent = t(attending ? 'rsvp.yes.text' : 'rsvp.no.text');
+        done.classList.toggle('is-no', !attending);
+        form.hidden = true; done.hidden = false;
+        document.getElementById('rsvpDoneTitle').focus();
+      } catch (ex) {
+        console.warn('RSVP non inviato', ex);
+        const email = W.rsvp.email;
+        const body = Object.keys(data).filter(k => k[0] !== '_').map(k => `${k}: ${data[k]}`).join('\n');
+        err.innerHTML = `${esc(t('rsvp.error'))} <a href="mailto:${esc(email)}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}">${esc(email)}</a>`;
+        err.hidden = false;
+        submit.disabled = false;
+        submit.querySelector('span').textContent = t('rsvp.send');
+      }
+    });
+  }
+
   let io;
   function observeReveal() {
-    const sel = '.section-head, .intro .wrap > *, .video-frame, .tl-item, .place-card, .bus-card, .gallery-grid, .hotel-card, .trip-card, .tip-card, .info-item, .gift-card, .rsvp .wrap > *';
+    const sel = '.section-head, .intro .wrap > *, .video-frame, .tl-item, .place-card, .bus-card, .gallery-grid, .stay-tip, .hotel-card, .trip-card, .tip-card, .info-item, .gift-card, .rsvp .wrap > *';
     if (!('IntersectionObserver' in window)) return;
     io = io || new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
@@ -452,6 +600,7 @@
     setupNav();
     setupTips();
     setupCopy();
+    setupRsvp();
   }
 
   // API usata dal pannello "Personalizza"
@@ -460,7 +609,7 @@
     set config(c) { config = c; },
     get lang() { return lang; },
     defaultConfig, save, applyAll, applyTheme, applyPhotos, applySections, renderLists, renderText,
-    currentColors, currentFonts,
+    currentColors, currentFonts, norm,
     THEMES, PALETTES, FONT_PAIRS, PHOTO_SLOTS, SECTIONS, STORE_KEY
   };
 

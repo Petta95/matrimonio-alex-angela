@@ -135,8 +135,8 @@
 
   /* ---------------- TAB: Stile ---------------- */
   const COLOR_FIELDS = [
-    ['accent', 'Girasole', 'Colore principale: bottoni e dettagli'],
-    ['accent2', 'Spiga di grano', 'Colore secondario e decorazioni'],
+    ['accent', 'Principale', 'Girasole / rosa: bottoni e dettagli'],
+    ['accent2', 'Secondario', 'Spiga / oro: decorazioni'],
     ['bg', 'Sfondo', 'Bianco caldo, panna…'],
     ['ink', 'Testo', 'Nero / testo scuro'],
     ['metal', 'Argento', 'Linee e dettagli metallici']
@@ -299,12 +299,13 @@
     const g = Object.assign({}, window.WEDDING.gift, cfg().gift);
     const r = Object.assign({}, window.WEDDING.rsvp, cfg().rsvp);
     const dl = typeof r.deadline === 'string' ? r.deadline : r.deadline.it;
+    const mail = r.email || '';
     pane.innerHTML = `
       <p class="ed-note">Accendete o spegnete le parti del sito.</p>
       <div class="ed-toggles">
         ${Object.entries(A.SECTIONS).map(([k, s]) => `
           <label class="ed-toggle">
-            <span>${s.label}${k === 'gift' ? ' <em>da decidere</em>' : ''}</span>
+            <span>${s.label}</span>
             <input type="checkbox" data-sec="${k}" ${cfg().sections[k] ? 'checked' : ''}><i></i>
           </label>
           ${k === 'gift' && cfg().sections.gift ? `
@@ -316,12 +317,8 @@
             </div>` : ''}
           ${k === 'rsvp' && cfg().sections.rsvp ? `
             <div class="ed-sub">
-              <label>Rispondere entro<input data-rsvp="deadline" value="${esc(dl)}"></label>
-              ${(r.contacts || []).map((c, i) => `
-                <div class="ed-two">
-                  <label>Nome<input data-rsvp-c="${i}" data-f="name" value="${esc(c.name)}"></label>
-                  <label>WhatsApp<input data-rsvp-c="${i}" data-f="phone" value="${esc(c.phone)}"></label>
-                </div>`).join('')}
+              <label>Fateci sapere entro il<input data-rsvp="deadline" value="${esc(dl)}"></label>
+              <label>Le risposte arrivano a<input data-rsvp="email" type="email" value="${esc(mail)}"></label>
             </div>` : ''}
         `).join('')}
       </div>`;
@@ -340,12 +337,11 @@
     const g = e.target.closest('[data-gift]');
     if (g) { cfg().gift[g.dataset.gift] = g.value; commit('text'); return; }
     const r = e.target.closest('[data-rsvp]');
-    if (r) { cfg().rsvp.deadline = r.value; commit('text'); return; }
-    const rc = e.target.closest('[data-rsvp-c]');
-    if (rc) {
-      const base = (cfg().rsvp.contacts || window.WEDDING.rsvp.contacts).map(c => ({ ...c }));
-      base[+rc.dataset.rsvpC][rc.dataset.f] = rc.value;
-      cfg().rsvp.contacts = base; commit('text');
+    if (r) {
+      const def = window.WEDDING.rsvp;
+      const isDef = r.dataset.rsvp === 'deadline' ? A.norm(r.value) === A.norm(def.deadline.it) : r.value.trim() === def.email;
+      if (isDef || !r.value.trim()) delete cfg().rsvp[r.dataset.rsvp]; else cfg().rsvp[r.dataset.rsvp] = r.value.trim();
+      commit('text');
     }
   });
 
@@ -416,6 +412,7 @@
       e.preventDefault();
       const id = b.dataset.id, kind = b.dataset.remove;
       if (kind === 'hide') cfg().hidden.push(id);
+      if (b.dataset.also && !cfg().hidden.includes(b.dataset.also)) cfg().hidden.push(b.dataset.also);
       if (kind === 'x-tip') cfg().extra.tips = cfg().extra.tips.filter(x => x.id !== id);
       if (kind === 'x-hotel') cfg().extra.hotels = cfg().extra.hotels.filter(x => x.id !== id);
       if (kind === 'x-trip') cfg().extra.trips = cfg().extra.trips.filter(x => x.id !== id);
@@ -435,7 +432,7 @@
       '',
       `Mockup: ${Object.keys(A.THEMES).indexOf(c.theme) + 1} · ${th.label}`,
       `Caratteri: ${A.FONT_PAIRS[A.currentFonts()].label}`,
-      `Colori: girasole ${col.accent} · grano ${col.accent2} · sfondo ${col.bg} · testo ${col.ink} · argento ${col.metal}`,
+      `Colori: principale ${col.accent} · secondario ${col.accent2} · sfondo ${col.bg} · testo ${col.ink} · argento ${col.metal}`,
       '',
       'Sezioni:',
       ...Object.entries(A.SECTIONS).map(([k, s]) => `  ${c.sections[k] ? '✅' : '⬜'} ${s.label}`),
@@ -447,7 +444,7 @@
     if (c.extra.tips.length) lines.push('Chicche aggiunte:', ...c.extra.tips.map(x => `  • ${x.name} — ${x.text}${x.url ? ' (' + x.url + ')' : ''}`));
     if (c.extra.hotels.length) lines.push('Strutture aggiunte:', ...c.extra.hotels.map(x => `  • ${x.name} — ${x.text}${x.url ? ' (' + x.url + ')' : ''}`));
     if (c.extra.trips.length) lines.push('Mete aggiunte:', ...c.extra.trips.map(x => `  • ${x.title} (${x.dist}) — ${x.text}`));
-    if (c.sections.rsvp) { const r = Object.assign({}, window.WEDDING.rsvp, c.rsvp); lines.push('', `RSVP entro: ${typeof r.deadline === 'string' ? r.deadline : r.deadline.it} · ${(r.contacts || []).map(x => x.name + ' ' + x.phone).join(' · ')}`); }
+    if (c.sections.rsvp) { const r = Object.assign({}, window.WEDDING.rsvp, c.rsvp); lines.push('', `Conferme entro: ${typeof r.deadline === 'string' ? r.deadline : r.deadline.it} · risposte a ${r.email}`); }
     if (c.sections.gift) { const g = Object.assign({}, window.WEDDING.gift, c.gift); lines.push('', `IBAN: ${g.holder} · ${g.iban} · ${g.bank} · ${g.reason}`); }
     return lines.join('\n');
   }
@@ -459,7 +456,7 @@
       <ol class="ed-note">
         <li>premete <b>Invia su WhatsApp</b> e scegliete il testimone come destinatario;</li>
         <li>mandategli a parte le <b>foto originali</b> (come documento, così non perdono qualità);</li>
-        <li>se volete la lista nozze, accendetela in <b>Sezioni</b> e compilate l’IBAN prima di inviare: finisce nel riepilogo.</li>
+        <li>IBAN e data per le conferme si cambiano in <b>Sezioni</b>; strutture, mete e chicche in <b>Contenuti</b>.</li>
       </ol>
       <div class="ed-stack">
         <button class="ed-btn big" id="edWa">💬 Invia su WhatsApp</button>
@@ -503,7 +500,7 @@
     fr.onload = () => {
       try {
         const data = JSON.parse(fr.result);
-        A.config = Object.assign(A.defaultConfig(), data);
+        A.config = Object.assign(A.defaultConfig(), data, { v: A.defaultConfig().v });
         commit(); renderAll(); syncDock(); toast('Scelte caricate ✓');
       } catch (_) { toast('File non valido'); }
     };
@@ -527,7 +524,7 @@
 
   // primo accesso: piccolo suggerimento
   if (!localStorage.getItem('aa-editor-hint')) {
-    setTimeout(() => toast('👋 Provate i 3 mockup qui sotto e poi “Personalizza”'), 1200);
+    setTimeout(() => toast('👋 Provate i mockup qui sotto e poi “Personalizza”'), 1200);
     localStorage.setItem('aa-editor-hint', '1');
   }
 })();
