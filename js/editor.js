@@ -447,6 +447,7 @@
     if (c.extra.tips.length) lines.push('Chicche aggiunte:', ...c.extra.tips.map(x => `  • ${x.name} — ${x.text}${x.url ? ' (' + x.url + ')' : ''}`));
     if (c.extra.hotels.length) lines.push('Strutture aggiunte:', ...c.extra.hotels.map(x => `  • ${x.name} — ${x.text}${x.url ? ' (' + x.url + ')' : ''}`));
     if (c.extra.trips.length) lines.push('Mete aggiunte:', ...c.extra.trips.map(x => `  • ${x.title} (${x.dist}) — ${x.text}`));
+    if (c.sections.rsvp) { const r = Object.assign({}, window.WEDDING.rsvp, c.rsvp); lines.push('', `RSVP entro: ${typeof r.deadline === 'string' ? r.deadline : r.deadline.it} · ${(r.contacts || []).map(x => x.name + ' ' + x.phone).join(' · ')}`); }
     if (c.sections.gift) { const g = Object.assign({}, window.WEDDING.gift, c.gift); lines.push('', `IBAN: ${g.holder} · ${g.iban} · ${g.bank} · ${g.reason}`); }
     return lines.join('\n');
   }
@@ -455,8 +456,14 @@
     const pane = panel.querySelector('[data-pane="salva"]');
     pane.innerHTML = `
       <p class="ed-note">Tutte le modifiche sono già <b>salvate automaticamente</b> in questo browser. Quando avete deciso, mandate le scelte al testimone:</p>
+      <ol class="ed-note">
+        <li>premete <b>Invia su WhatsApp</b> e scegliete il testimone come destinatario;</li>
+        <li>mandategli a parte le <b>foto originali</b> (come documento, così non perdono qualità);</li>
+        <li>se volete la lista nozze, accendetela in <b>Sezioni</b> e compilate l’IBAN prima di inviare: finisce nel riepilogo.</li>
+      </ol>
       <div class="ed-stack">
-        <button class="ed-btn big" id="edCopy">📋 Copia riepilogo (da incollare su WhatsApp)</button>
+        <button class="ed-btn big" id="edWa">💬 Invia su WhatsApp</button>
+        <button class="ed-btn big ghost" id="edCopy">📋 Copia riepilogo</button>
         <button class="ed-btn big ghost" id="edDownload">⬇️ Scarica file scelte (con le foto)</button>
         <label class="ed-btn big ghost">⬆️ Carica un file scelte<input type="file" accept="application/json,.json" id="edImport" hidden></label>
         <button class="ed-btn big ghost" id="edGuest">👀 Guarda come un invitato</button>
@@ -466,6 +473,9 @@
   }
 
   panel.addEventListener('click', async e => {
+    if (e.target.closest('#edWa')) {
+      window.open('https://wa.me/?text=' + encodeURIComponent(summary()), '_blank', 'noopener');
+    }
     if (e.target.closest('#edCopy')) {
       const txt = summary();
       try { await navigator.clipboard.writeText(txt); toast('Riepilogo copiato ✓'); }
