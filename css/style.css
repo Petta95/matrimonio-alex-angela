@@ -183,12 +183,14 @@ p { margin: 0 0 1em; }
 .video-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
 .video-play {
   position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%;
-  border: 0; background: var(--accent); color: #1d1608; cursor: pointer;
-  display: grid; place-items: center; box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 30%, transparent);
-  transition: transform .25s ease, opacity .3s ease;
+  /* sfondo trasparente: la copertina scelta resta visibile */
+  border: 1.5px solid rgba(255,255,255,.9); background: transparent; color: #fff; cursor: pointer;
+  display: grid; place-items: center;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.35));
+  transition: transform .25s ease, opacity .3s ease, background-color .25s ease;
 }
 .video-play svg { width: 34px; height: 34px; margin-left: 4px; }
-.video-play:hover { transform: scale(1.06); }
+.video-play:hover { transform: scale(1.06); background: rgba(255,255,255,.12); }
 .video-frame.playing .video-play { opacity: 0; pointer-events: none; }
 
 /* ---------- Timeline (base = mobile) ---------- */
@@ -575,7 +577,6 @@ body[data-theme="grano"] {
 [data-theme="argento"] .cd-item { background: transparent; border: 0; border-top: 1px solid var(--metal); border-radius: 0; }
 [data-theme="argento"] .cd-num { font-weight: 400; }
 [data-theme="argento"] .video-frame { border-radius: 0; box-shadow: none; }
-[data-theme="argento"] .video-play { background: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 0 0 14px rgba(255,255,255,.12); }
 /* programma su fondo scuro */
 [data-theme="argento"] .program { background: var(--ink); color: var(--bg); }
 [data-theme="argento"] .program .eyebrow { color: color-mix(in srgb, var(--bg) 70%, transparent); }
@@ -644,7 +645,6 @@ body[data-theme="grano"] {
   --aida: radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent) .7px, transparent 1.1px);
 }
 [data-theme="rosa"] .btn-primary,
-[data-theme="rosa"] .video-play,
 [data-theme="rosa"] .chip.big,
 [data-theme="rosa"] .bus-icon,
 [data-theme="rosa"] .tl-icon,
