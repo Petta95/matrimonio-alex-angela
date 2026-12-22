@@ -639,7 +639,8 @@ body[data-theme="grano"] {
   --rose: var(--accent);
   --leaf: color-mix(in srgb, var(--accent) 62%, #1c0a0a);
   --on-accent: #fff;
-  --band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 7'%3E%3Cpath d='M3.12 0.12h.76v.76h-.76zM4.12 0.12h.76v.76h-.76zM2.12 1.12h.76v.76h-.76zM5.12 1.12h.76v.76h-.76zM1.12 2.12h.76v.76h-.76zM3.12 2.12h.76v.76h-.76zM4.12 2.12h.76v.76h-.76zM6.12 2.12h.76v.76h-.76zM0.12 3.12h.76v.76h-.76zM2.12 3.12h.76v.76h-.76zM3.12 3.12h.76v.76h-.76zM4.12 3.12h.76v.76h-.76zM5.12 3.12h.76v.76h-.76zM7.12 3.12h.76v.76h-.76zM9.12 3.12h.76v.76h-.76zM11.12 3.12h.76v.76h-.76zM13.12 3.12h.76v.76h-.76zM15.12 3.12h.76v.76h-.76zM1.12 4.12h.76v.76h-.76zM3.12 4.12h.76v.76h-.76zM4.12 4.12h.76v.76h-.76zM6.12 4.12h.76v.76h-.76zM2.12 5.12h.76v.76h-.76zM5.12 5.12h.76v.76h-.76zM3.12 6.12h.76v.76h-.76zM4.12 6.12h.76v.76h-.76z'/%3E%3C/svg%3E");
+  --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 13'%3E%3Cpath d='M13.1 0.1h.8v.8h-.8zM14.1 0.1h.8v.8h-.8zM18.1 0.1h.8v.8h-.8zM19.1 0.1h.8v.8h-.8zM20.1 0.1h.8v.8h-.8zM10.1 1.1h.8v.8h-.8zM11.1 1.1h.8v.8h-.8zM12.1 1.1h.8v.8h-.8zM13.1 1.1h.8v.8h-.8zM14.1 1.1h.8v.8h-.8zM16.1 1.1h.8v.8h-.8zM17.1 1.1h.8v.8h-.8zM18.1 1.1h.8v.8h-.8zM19.1 1.1h.8v.8h-.8zM20.1 1.1h.8v.8h-.8zM21.1 1.1h.8v.8h-.8zM22.1 1.1h.8v.8h-.8zM9.1 2.1h.8v.8h-.8zM10.1 2.1h.8v.8h-.8zM11.1 2.1h.8v.8h-.8zM12.1 2.1h.8v.8h-.8zM13.1 2.1h.8v.8h-.8zM14.1 2.1h.8v.8h-.8zM15.1 2.1h.8v.8h-.8zM16.1 2.1h.8v.8h-.8zM17.1 2.1h.8v.8h-.8zM18.1 2.1h.8v.8h-.8zM19.1 2.1h.8v.8h-.8zM20.1 2.1h.8v.8h-.8zM21.1 2.1h.8v.8h-.8zM22.1 2.1h.8v.8h-.8zM9.1 3.1h.8v.8h-.8zM10.1 3.1h.8v.8h-.8zM11.1 3.1h.8v.8h-.8zM12.1 3.1h.8v.8h-.8zM13.1 3.1h.8v.8h-.8zM14.1 3.1h.8v.8h-.8zM15.1 3.1h.8v.8h-.8zM16.1 3.1h.8v.8h-.8zM19.1 3.1h.8v.8h-.8zM20.1 3.1h.8v.8h-.8zM21.1 3.1h.8v.8h-.8zM22.1 3.1h.8v.8h-.8zM23.1 3.1h.8v.8h-.8zM2.1 4.1h.8v.8h-.8zM9.1 4.1h.8v.8h-.8zM10.1 4.1h.8v.8h-.8zM11.1 4.1h.8v.8h-.8zM12.1 4.1h.8v.8h-.8zM13.1 4.1h.8v.8h-.8zM15.1 4.1h.8v.8h-.8zM16.1 4.1h.8v.8h-.8zM17.1 4.1h.8v.8h-.8zM18.1 4.1h.8v.8h-.8zM21.1 4.1h.8v.8h-.8zM22.1 4.1h.8v.8h-.8zM23.1 4.1h.8v.8h-.8zM31.1 4.1h.8v.8h-.8zM1.1 5.1h.8v.8h-.8zM3.1 5.1h.8v.8h-.8zM9.1 5.1h.8v.8h-.8zM10.1 5.1h.8v.8h-.8zM11.1 5.1h.8v.8h-.8zM12.1 5.1h.8v.8h-.8zM14.1 5.1h.8v.8h-.8zM15.1 5.1h.8v.8h-.8zM16.1 5.1h.8v.8h-.8zM17.1 5.1h.8v.8h-.8zM19.1 5.1h.8v.8h-.8zM21.1 5.1h.8v.8h-.8zM22.1 5.1h.8v.8h-.8zM30.1 5.1h.8v.8h-.8zM32.1 5.1h.8v.8h-.8zM0.1 6.1h.8v.8h-.8zM2.1 6.1h.8v.8h-.8zM4.1 6.1h.8v.8h-.8zM10.1 6.1h.8v.8h-.8zM11.1 6.1h.8v.8h-.8zM12.1 6.1h.8v.8h-.8zM14.1 6.1h.8v.8h-.8zM15.1 6.1h.8v.8h-.8zM17.1 6.1h.8v.8h-.8zM20.1 6.1h.8v.8h-.8zM22.1 6.1h.8v.8h-.8zM23.1 6.1h.8v.8h-.8zM29.1 6.1h.8v.8h-.8zM31.1 6.1h.8v.8h-.8zM33.1 6.1h.8v.8h-.8zM1.1 7.1h.8v.8h-.8zM3.1 7.1h.8v.8h-.8zM10.1 7.1h.8v.8h-.8zM14.1 7.1h.8v.8h-.8zM15.1 7.1h.8v.8h-.8zM17.1 7.1h.8v.8h-.8zM18.1 7.1h.8v.8h-.8zM20.1 7.1h.8v.8h-.8zM22.1 7.1h.8v.8h-.8zM23.1 7.1h.8v.8h-.8zM24.1 7.1h.8v.8h-.8zM30.1 7.1h.8v.8h-.8zM32.1 7.1h.8v.8h-.8zM2.1 8.1h.8v.8h-.8zM9.1 8.1h.8v.8h-.8zM10.1 8.1h.8v.8h-.8zM11.1 8.1h.8v.8h-.8zM12.1 8.1h.8v.8h-.8zM14.1 8.1h.8v.8h-.8zM15.1 8.1h.8v.8h-.8zM16.1 8.1h.8v.8h-.8zM18.1 8.1h.8v.8h-.8zM19.1 8.1h.8v.8h-.8zM20.1 8.1h.8v.8h-.8zM22.1 8.1h.8v.8h-.8zM23.1 8.1h.8v.8h-.8zM24.1 8.1h.8v.8h-.8zM31.1 8.1h.8v.8h-.8zM8.1 9.1h.8v.8h-.8zM9.1 9.1h.8v.8h-.8zM10.1 9.1h.8v.8h-.8zM11.1 9.1h.8v.8h-.8zM12.1 9.1h.8v.8h-.8zM13.1 9.1h.8v.8h-.8zM15.1 9.1h.8v.8h-.8zM16.1 9.1h.8v.8h-.8zM17.1 9.1h.8v.8h-.8zM21.1 9.1h.8v.8h-.8zM22.1 9.1h.8v.8h-.8zM23.1 9.1h.8v.8h-.8zM24.1 9.1h.8v.8h-.8zM25.1 9.1h.8v.8h-.8zM8.1 10.1h.8v.8h-.8zM9.1 10.1h.8v.8h-.8zM10.1 10.1h.8v.8h-.8zM11.1 10.1h.8v.8h-.8zM12.1 10.1h.8v.8h-.8zM13.1 10.1h.8v.8h-.8zM15.1 10.1h.8v.8h-.8zM16.1 10.1h.8v.8h-.8zM17.1 10.1h.8v.8h-.8zM18.1 10.1h.8v.8h-.8zM19.1 10.1h.8v.8h-.8zM20.1 10.1h.8v.8h-.8zM21.1 10.1h.8v.8h-.8zM22.1 10.1h.8v.8h-.8zM23.1 10.1h.8v.8h-.8zM24.1 10.1h.8v.8h-.8zM9.1 11.1h.8v.8h-.8zM10.1 11.1h.8v.8h-.8zM11.1 11.1h.8v.8h-.8zM12.1 11.1h.8v.8h-.8zM13.1 11.1h.8v.8h-.8zM15.1 11.1h.8v.8h-.8zM16.1 11.1h.8v.8h-.8zM17.1 11.1h.8v.8h-.8zM18.1 11.1h.8v.8h-.8zM19.1 11.1h.8v.8h-.8zM21.1 11.1h.8v.8h-.8zM22.1 11.1h.8v.8h-.8zM23.1 11.1h.8v.8h-.8zM24.1 11.1h.8v.8h-.8zM9.1 12.1h.8v.8h-.8zM10.1 12.1h.8v.8h-.8zM11.1 12.1h.8v.8h-.8zM12.1 12.1h.8v.8h-.8zM13.1 12.1h.8v.8h-.8zM14.1 12.1h.8v.8h-.8zM15.1 12.1h.8v.8h-.8zM19.1 12.1h.8v.8h-.8zM20.1 12.1h.8v.8h-.8zM21.1 12.1h.8v.8h-.8z'/%3E%3C/svg%3E");
+  --motif-w: 102px; --motif-h: 39px;
   --aida: radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent) .7px, transparent 1.1px);
 }
 [data-theme="rosa"] .btn-primary,
@@ -655,21 +656,28 @@ body[data-theme="grano"] {
 /* rosa ricamata al posto del girasole */
 [data-theme="rosa"] .deco-sun { display: none; width: 118px; height: 118px; margin-left: -59px; bottom: -59px; padding: 16px 18px 14px; border-radius: 50%; background: var(--bg); animation: none; box-shadow: 0 0 0 6px color-mix(in srgb, var(--bg) 55%, transparent), 0 12px 30px -10px rgba(0,0,0,.35); filter: none; }
 [data-theme="rosa"] .section-ornament { animation: none; width: 54px; height: 68px; }
-[data-theme="rosa"] .footer-deco .sun { width: 46px; height: 58px; }
+[data-theme="rosa"] .footer-deco svg:not(.sun) { display: none; }
+[data-theme="rosa"] .footer-deco .sun { width: 64px; height: 80px; }
 [data-theme="rosa"] .footer-deco svg, [data-theme="rosa"] .rsvp-deco svg { --rose: var(--accent); }
 [data-theme="rosa"] .tips-ornament { width: 30px; height: 70px; }
 /* sezioni su "tela aida" con bordure ricamate */
 [data-theme="rosa"] .program,
 [data-theme="rosa"] .stay,
 [data-theme="rosa"] .info { background-color: color-mix(in srgb, var(--bg) 70%, #fff); background-image: var(--aida); background-size: 6px 6px; }
-[data-theme="rosa"] .program::before, [data-theme="rosa"] .program::after,
-[data-theme="rosa"] .stay::before, [data-theme="rosa"] .stay::after,
-[data-theme="rosa"] .info::before, [data-theme="rosa"] .info::after {
-  content: ''; position: absolute; left: 0; right: 0; height: 14px; background: var(--accent); opacity: .85;
-  -webkit-mask: var(--band) repeat-x center / auto 100%; mask: var(--band) repeat-x center / auto 100%;
+/* separatore ricamato: filo a punti che sfuma ai lati + rosa al centro, a cavallo tra due sezioni */
+[data-theme="rosa"] :is(.program, .stay, .info, .footer)::before,
+[data-theme="rosa"] :is(.program, .stay, .info, .footer)::after { content: ''; position: absolute; top: 0; pointer-events: none; background: var(--accent); }
+[data-theme="rosa"] :is(.program, .stay, .info, .footer)::before {
+  left: 50%; width: min(880px, 86vw); height: 3px; translate: -50% -50%; opacity: .55;
+  --gap: calc(var(--motif-w) / 2 + 14px);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 7px), linear-gradient(90deg, transparent, #000 32%, #000 calc(50% - var(--gap)), transparent calc(50% - var(--gap)), transparent calc(50% + var(--gap)), #000 calc(50% + var(--gap)), #000 68%, transparent);
+  -webkit-mask-composite: source-in; mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 7px), linear-gradient(90deg, transparent, #000 32%, #000 calc(50% - var(--gap)), transparent calc(50% - var(--gap)), transparent calc(50% + var(--gap)), #000 calc(50% + var(--gap)), #000 68%, transparent);
+  mask-composite: intersect;
 }
-[data-theme="rosa"] .program::before, [data-theme="rosa"] .stay::before, [data-theme="rosa"] .info::before { top: 22px; }
-[data-theme="rosa"] .program::after, [data-theme="rosa"] .stay::after, [data-theme="rosa"] .info::after { bottom: 22px; }
+[data-theme="rosa"] :is(.program, .stay, .info, .footer)::after {
+  left: 50%; width: var(--motif-w); height: var(--motif-h); translate: -50% -50%; opacity: .9;
+  -webkit-mask: var(--motif) center / contain no-repeat; mask: var(--motif) center / contain no-repeat;
+}
 /* linea del programma a punti, come un filo ricamato (non dipende dal colore secondario) */
 [data-theme="rosa"] .timeline::before { width: 2px; margin-left: -.5px; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, transparent) 0 3px, transparent 3px 7px); }
 [data-theme="rosa"] .tl-icon { border-color: color-mix(in srgb, var(--bg) 70%, #fff); }
@@ -683,7 +691,6 @@ body[data-theme="grano"] {
 [data-theme="rosa"] .rsvp-dialog { border-top: 4px solid var(--accent); }
 [data-theme="rosa"] .rsvp-dialog::backdrop { background: rgba(40, 8, 12, .55); }
 [data-theme="rosa"] .footer { background-color: color-mix(in srgb, var(--bg) 70%, #fff); background-image: var(--aida); background-size: 6px 6px; position: relative; }
-[data-theme="rosa"] .footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--accent); opacity: .85; -webkit-mask: var(--band) repeat-x center / auto 100%; mask: var(--band) repeat-x center / auto 100%; }
 
 @media (max-width: 560px) {
   .hero-meta { flex-direction: column; gap: .35em; }
