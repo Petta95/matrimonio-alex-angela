@@ -11,7 +11,7 @@
   font-family: 'Jost', system-ui, sans-serif; color: var(--e-ink); letter-spacing: normal; text-transform: none;
 }
 /* mockup Rosa Moldava: pannello in rosso, niente giallo */
-[data-theme="rosa"] :is(.ed-dock, .ed-panel, .ed-toast, .ed-guest-exit) { --e-acc: #A3192E; --e-acc-ink: #fff; --e-glow: rgba(163,25,46,.16); }
+[data-theme="rosa"] :is(.ed-dock, .ed-panel, .ed-toast, .ed-guest-exit) { --e-acc: var(--accent, #7A464B); --e-acc-ink: #fff; --e-glow: color-mix(in srgb, var(--accent, #7A464B) 18%, transparent); }
 [data-theme="rosa"] .ed-seg button.on b { color: #fff; }
 
 /* ---------- Dock in basso ---------- */

@@ -243,6 +243,78 @@ window.WEDDING = {
       },
       url: 'https://www.google.com/maps/search/?api=1&query=Piano+B+Piazza+Duomo+Altamura'
     },
+    {
+      id: 'k-tanamatta', cat: 'drink', name: 'TanaMatta', match: ['tanamatta', 'tana matta'],
+      text: {
+        it: 'Il posto perfetto per tirare tardi con un buon drink, chiacchiere leggere e l’atmosfera giusta nel cuore di Altamura.',
+        en: 'The perfect place to stay out late with a good drink, easy conversation and just the right atmosphere in the heart of Altamura.',
+        ro: 'Locul perfect pentru a sta până târziu cu o băutură bună, discuții relaxate și atmosfera potrivită, în inima orașului Altamura.'
+      },
+      url: 'https://www.google.com/maps/place/TanaMatta/@40.8274855,16.5514434,17z/data=!3m1!4b1!4m6!3m5!1s0x1347874c8fe6cb5d:0xd639c22d75ba854c!8m2!3d40.8274855!4d16.5514434!16s%2Fg%2F11g0mfml8r'
+    },
+    {
+      id: 'k-tomodivino', cat: 'drink', name: 'Tomodivino', match: ['tomodivino'],
+      text: {
+        it: 'Dove fare un brindisi raccolto, tra calici, drink e il fascino quieto di un claustro.',
+        en: 'For an intimate toast, among wine glasses, drinks and the quiet charm of a claustro courtyard.',
+        ro: 'Pentru un toast liniștit, printre pahare de vin, cocktailuri și farmecul discret al unui claustro.'
+      },
+      url: 'https://www.google.com/maps/place/TOMODIVINO/@40.8280288,16.5498498,17z/data=!3m1!4b1!4m6!3m5!1s0x134787720274073b:0x67676b87148abefd!8m2!3d40.8280288!4d16.5524247!16s%2Fg%2F11ddx3w6jw'
+    },
+    {
+      id: 'k-bebop', cat: 'food', name: 'Bebop', match: ['bebop'],
+      text: {
+        it: 'Un’osteria contemporanea con focus su vini naturali ad Altamura, ideale se cerchi una proposta più attuale e informale rispetto alla classica trattoria.',
+        en: 'A contemporary osteria focused on natural wines, ideal if you want something more modern and informal than the classic trattoria.',
+        ro: 'O osterie contemporană axată pe vinuri naturale, ideală dacă vreți ceva mai modern și mai informal decât trattoria clasică.'
+      },
+      url: 'https://www.google.com/maps?ftid=0x134787900251a55b:0x8cc8c03dd004c9c1'
+    },
+    {
+      id: 'k-postaccio', cat: 'food', name: 'Il Postaccio', match: ['postaccio'],
+      text: {
+        it: 'Piatti genuini e tradizionali e quell’atmosfera rilassata che ti fa venire voglia di restare a tavola tutta la sera.',
+        en: 'Honest, traditional dishes and that relaxed atmosphere that makes you want to stay at the table all evening.',
+        ro: 'Preparate autentice și tradiționale și acea atmosferă relaxată care te face să rămâi la masă toată seara.'
+      },
+      url: 'https://www.google.com/maps/place/Il+Postaccio/@40.8339567,16.5650684,17z/data=!3m1!4b1!4m6!3m5!1s0x13478709e9bf611b:0x71a32d4c386e6b5c!8m2!3d40.8339567!4d16.5650684!16s%2Fg%2F1w0zq6_k'
+    },
+    {
+      id: 'k-otto', cat: 'food', name: 'Otto', match: ['otto'],
+      text: {
+        it: 'Griglia protagonista, atmosfera curata e voglia di brindare: l’indirizzo giusto ad Altamura per chi ama la carne fatta bene.',
+        en: 'The grill takes centre stage, with a stylish atmosphere and a festive mood: the place in Altamura for anyone who loves meat done right.',
+        ro: 'Grătarul e vedeta, atmosfera e îngrijită și ai chef de toasturi: adresa potrivită din Altamura pentru cei care iubesc carnea bine făcută.'
+      },
+      url: 'https://www.google.com/maps/place/Otto+%7C+Ristorante+di+Carne/@40.8191008,16.5597382,17z/data=!3m1!4b1!4m6!3m5!1s0x134787f31a260ea5:0xc66e5c64fb76e79d!8m2!3d40.8191008!4d16.5597382!16s%2Fg%2F11tg6cvp6c'
+    },
+    {
+      id: 'k-stilelibero', cat: 'food', name: 'Stile Libero', match: ['stile libero'],
+      text: {
+        it: 'Semplicemente la pizza più buona di Altamura: impossibile venire in città e non provarla.',
+        en: 'Simply the best pizza in Altamura: you can’t come to town and not try it.',
+        ro: 'Pur și simplu cea mai bună pizza din Altamura: nu poți veni în oraș fără să o încerci.'
+      },
+      url: 'https://www.google.com/maps/place/Stile+Libero/@40.833755,16.5542799,17z/data=!3m1!4b1!4m6!3m5!1s0x1347876e80f7a7fb:0xbab28c0f6d3fa0d!8m2!3d40.833755!4d16.5542799!16s%2Fg%2F11b6qds7tc'
+    },
+    {
+      id: 'k-degu', cat: 'food', name: 'Degù XXL', match: ['degu'],
+      text: {
+        it: 'Una buona birra, un ottimo panino e la serata giusta in compagnia.',
+        en: 'A good beer, a great sandwich and the perfect evening with friends.',
+        ro: 'O bere bună, un sandviș excelent și seara potrivită în companie.'
+      },
+      url: 'https://www.google.com/maps/place/Deg%C3%B9+XXL/@40.8370208,16.5541076,17z/data=!3m1!4b1!4m6!3m5!1s0x1347879e6a0564a5:0xeb56f65de72d2d77!8m2!3d40.8370208!4d16.5541076!16s%2Fg%2F11c718crm5'
+    },
+    {
+      id: 'k-muhbar', cat: 'drink', name: 'MuhBar', match: ['muhbar', 'muh bar'],
+      text: {
+        it: 'Vini artigianali e formaggi d’autore per una sosta elegante e saporita.',
+        en: 'Craft wines and fine cheeses for an elegant and tasty stop.',
+        ro: 'Vinuri artizanale și brânzeturi alese, pentru o oprire elegantă și gustoasă.'
+      },
+      url: 'https://www.google.com/maps/place/MuhBar+-+formaggi+%26+vini+artigianali/@40.8286728,16.5517463,17z/data=!3m1!4b1!4m6!3m5!1s0x134787a315287e51:0x7326abbafc2fcd51!8m2!3d40.8286728!4d16.5517463!16s%2Fg%2F11js7bt0bv'
+    }
   ],
 
   // ---------------------------------------------------------------

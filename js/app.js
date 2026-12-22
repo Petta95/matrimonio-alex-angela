@@ -34,8 +34,8 @@
       fonts: 'moderno'
     },
     rosa: {
-      label: 'Rosa Moldava', desc: 'Ricamo moldavo · rosso, panna e oro',
-      colors: { accent: '#A3192E', accent2: '#C9A46A', bg: '#FBF6EE', ink: '#2A2118', metal: '#B9B4AE' },
+      label: 'Rosa Moldava', desc: 'Ricamo moldavo · malva, bianco e panna',
+      colors: { accent: '#7A464B', accent2: '#FFFFFF', bg: '#F6F4EF', ink: '#232220', metal: '#B9B4AE' },
       fonts: 'romantico'
     }
   };
@@ -46,7 +46,8 @@
     { name: 'Argento & nero', colors: { accent: '#F5C21B', accent2: '#D8C39A', bg: '#FFFFFF', ink: '#111113', metal: '#B4B4BC' } },
     { name: 'Uliveto', colors: { accent: '#E8B931', accent2: '#A9B27C', bg: '#FAF8F0', ink: '#2F3424', metal: '#B9BBB2' } },
     { name: 'Pietra di Murgia', colors: { accent: '#E3A72F', accent2: '#CDB89A', bg: '#F3EFE8', ink: '#3A3128', metal: '#BDB7AE' } },
-    { name: 'Rosa moldava', colors: { accent: '#A3192E', accent2: '#C9A46A', bg: '#FBF6EE', ink: '#2A2118', metal: '#B9B4AE' } },
+    { name: 'Rosa moldava · malva', colors: { accent: '#7A464B', accent2: '#FFFFFF', bg: '#F6F4EF', ink: '#232220', metal: '#B9B4AE' } },
+    { name: 'Rosa moldava · rosso', colors: { accent: '#A3192E', accent2: '#C9A46A', bg: '#FBF6EE', ink: '#2A2118', metal: '#B9B4AE' } },
     { name: 'Rosa antico', colors: { accent: '#B0485A', accent2: '#D4B48C', bg: '#FFFFFF', ink: '#2A2118', metal: '#C4BDB6' } },
     { name: 'Tramonto', colors: { accent: '#F0A830', accent2: '#E2B48E', bg: '#FFF7EE', ink: '#3B2418', metal: '#C3B9B3' } }
   ];
@@ -251,7 +252,7 @@
     const used = new Set();
     const extraOut = extras.map(x => {
       const n = norm(L(x[nameKey]));
-      const d = defaults.find(d => !used.has(d.id) && (d.match || []).some(k => n.includes(norm(k))));
+      const d = defaults.find(d => !used.has(d.id) && (d.match || []).some(k => (' ' + n + ' ').includes(' ' + norm(k) + ' ')));
       if (!d) return { ...x, custom: true };
       used.add(d.id);
       const out = { ...x, custom: true, matched: d.id, [nameKey]: d[nameKey] };
