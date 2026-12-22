@@ -670,6 +670,8 @@ body[data-theme="grano"] {
 }
 [data-theme="rosa"] .program::before, [data-theme="rosa"] .stay::before, [data-theme="rosa"] .info::before { top: 22px; }
 [data-theme="rosa"] .program::after, [data-theme="rosa"] .stay::after, [data-theme="rosa"] .info::after { bottom: 22px; }
+/* linea del programma a punti, come un filo ricamato (non dipende dal colore secondario) */
+[data-theme="rosa"] .timeline::before { width: 2px; margin-left: -.5px; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--accent) 75%, transparent) 0 3px, transparent 3px 7px); }
 [data-theme="rosa"] .tl-icon { border-color: color-mix(in srgb, var(--bg) 70%, #fff); }
 [data-theme="rosa"] .program .tl-content, [data-theme="rosa"] .stay-tip, [data-theme="rosa"] .hotel-card { background: var(--bg); }
 [data-theme="rosa"] .stay-tip { border-color: color-mix(in srgb, var(--accent-2) 55%, transparent); }
